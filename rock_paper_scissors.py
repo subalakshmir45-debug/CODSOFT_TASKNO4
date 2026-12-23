@@ -1,50 +1,40 @@
 """
-CODSOFT INTERNSHIP - TASK 4
-ROCK PAPER SCISSORS GAME
+CODSOFT PYTHON INTERNSHIP
+TASK 4 - ROCK PAPER SCISSORS GAME
 """
 
 import random
 
-print("ROCK PAPER SCISSORS GAME")
+print("=" * 40)
+print("       ROCK PAPER SCISSORS GAME")
+print("=" * 40)
 
-while True:
-    print("\nChoose your option:")
-    print("1. Rock")
-    print("2. Paper")
-    print("3. Scissors")
+choices = ["rock", "paper", "scissors"]
 
-    user_choice = input("Enter your choice (1-3): ")
+user_choice = input(
+    "\nEnter your choice (rock/paper/scissors): "
+).lower().strip()
 
-    if user_choice == "1":
-        user = "rock"
-    elif user_choice == "2":
-        user = "paper"
-    elif user_choice == "3":
-        user = "scissors"
-    else:
-        print("Invalid choice. Please try again.")
-        continue
+if user_choice not in choices:
+    print("Invalid choice! Please enter rock, paper, or scissors.")
 
-    computer = random.choice(["rock", "paper", "scissors"])
+else:
+    computer_choice = random.choice(choices)
 
-    print("\nYour choice:", user)
-    print("Computer choice:", computer)
+    print("\nYour choice     :", user_choice)
+    print("Computer choice :", computer_choice)
 
-    if user == computer:
-        print("Result: It's a tie!")
+    if user_choice == computer_choice:
+        print("\nResult: It's a tie!")
 
     elif (
-        (user == "rock" and computer == "scissors")
-        or (user == "paper" and computer == "rock")
-        or (user == "scissors" and computer == "paper")
+        (user_choice == "rock" and computer_choice == "scissors")
+        or (user_choice == "paper" and computer_choice == "rock")
+        or (user_choice == "scissors" and computer_choice == "paper")
     ):
-        print("Result: You win!")
+        print("\nResult: You win!")
 
     else:
-        print("Result: Computer wins!")
+        print("\nResult: Computer wins!")
 
-    play_again = input("\nDo you want to play again? (yes/no): ")
-
-    if play_again.lower() != "yes":
-        print("Thank you for playing!")
-        break
+print("\nThank you for playing!")
